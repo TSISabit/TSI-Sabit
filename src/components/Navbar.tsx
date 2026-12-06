@@ -8,11 +8,12 @@ import { personalInfo } from "@/data/portfolioData";
 const navLinks = [
   { name: "Home", href: "/#home" },
   { name: "About", href: "/#about" },
+  { name: "Experience", href: "/#experience" },
   { name: "Projects", href: "/#projects" },
   { name: "CP", href: "/#cp" },
+  { name: "AI & DS", href: "/#ai-ds" },
   { name: "Skills", href: "/#skills" },
   { name: "Education", href: "/#education" },
-  { name: "Experience", href: "/#experience" },
   { name: "Leadership", href: "/#leadership" },
   { name: "Contact", href: "/#contact" },
 ];
@@ -32,12 +33,12 @@ export default function Navbar() {
             S
           </span>
           <span>
-            Sabit<span className="text-indigo-600"></span>
+            Sabit<span className="text-indigo-600">.</span>
           </span>
         </Link>
 
         {/* Desktop Menu */}
-        <nav className="hidden xl:flex items-center gap-6">
+        <nav className="hidden xl:flex items-center gap-5">
           {navLinks.map((link) => (
             <Link
               key={link.name}
