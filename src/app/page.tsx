@@ -11,6 +11,7 @@ import {
   Briefcase,
   Award,
   Trophy,
+  BrainCircuit,
   Users,
   Eye,
   ExternalLink,
@@ -24,11 +25,12 @@ import {
 import { FaGithub, FaLinkedin, FaFacebook } from "react-icons/fa";
 import {
   personalInfo,
+  workExperienceList,
   projectsList,
   cpAchievements,
+  dsAiCompetitions,
   skillCategories,
   educationList,
-  workExperienceList,
   leadershipList,
 } from "@/data/portfolioData";
 
@@ -68,10 +70,10 @@ export default function HomePage() {
                 <span className="font-semibold text-slate-900">BUBT</span>{" "}
                 specializing in{" "}
                 <span className="font-semibold text-indigo-600">
-                  Next.js, React, TypeScript, Node.js, and MongoDB
+                  Next.js, React, TypeScript, Python FastAPI, and MongoDB
                 </span>
-                . Passionate about crafting clean web applications and solving
-                algorithmic challenges (960+ problems solved).
+                . Passionate about building full-stack & AI web applications,
+                competitive programming (960+ solved), and machine learning.
               </p>
 
               {/* Resume Download & View CTAs */}
@@ -85,7 +87,6 @@ export default function HomePage() {
                   Download Resume
                 </a>
 
-                {/* Opens Dedicated Resume Viewer Page (Avoids IDM Auto-Intercept) */}
                 <Link
                   href="/resume"
                   className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-7 py-4 text-sm font-bold text-slate-800 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50/40"
@@ -131,7 +132,7 @@ export default function HomePage() {
                   href={personalInfo.socials.codeforces}
                   target="_blank"
                   rel="noreferrer"
-                  title="Codeforces (TSI Sabit)"
+                  title="Codeforces (TSI_Sabit.)"
                   className="rounded-xl border border-slate-200 bg-white p-3 text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:text-indigo-600"
                 >
                   <Terminal className="h-5 w-5" />
@@ -159,10 +160,7 @@ export default function HomePage() {
       </section>
 
       {/* 2. ABOUT ME SECTION */}
-      <section
-        id="about"
-        className="py-24 bg-white border-b border-slate-200/70"
-      >
+      <section id="about" className="py-24 bg-white border-b border-slate-200/70">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-14 text-center max-w-2xl mx-auto">
             <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
@@ -172,8 +170,7 @@ export default function HomePage() {
               About <span className="text-indigo-600">Me</span>
             </h2>
             <p className="mt-3 text-slate-500">
-              My journey from competitive programming to full-stack product
-              engineering.
+              My journey from competitive programming to full-stack & AI product engineering.
             </p>
           </div>
 
@@ -196,8 +193,7 @@ export default function HomePage() {
                   960+ Solved
                 </h3>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                  600+ problems on Codeforces (Max 1150) & 360+ on CodeChef (2★,
-                  Max 1580).
+                  600+ on Codeforces (Max 1150), 360+ on CodeChef (2★), plus 2nd Place in BUBT AI Talent Hunt.
                 </p>
               </div>
 
@@ -206,11 +202,10 @@ export default function HomePage() {
                   <Code2 className="h-6 w-6" />
                 </div>
                 <h3 className="text-2xl font-extrabold text-slate-900">
-                  Full-Stack Focus
+                  Full-Stack & AI Focus
                 </h3>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                  End-to-end modern web development with Next.js, TypeScript,
-                  Express, and MongoDB.
+                  End-to-end applications built with Next.js, TypeScript, Python FastAPI, and MongoDB.
                 </p>
               </div>
             </div>
@@ -218,11 +213,65 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. PROJECTS SECTION (RIGHT AFTER ABOUT ME) */}
-      <section
-        id="projects"
-        className="py-24 bg-slate-50 border-b border-slate-200/70"
-      >
+      {/* 3. WORK EXPERIENCES SECTION */}
+      <section id="experience" className="py-24 bg-slate-50 border-b border-slate-200/70">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-14 text-center max-w-2xl mx-auto">
+            <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
+              Professional Internships
+            </span>
+            <h2 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+              Work <span className="text-indigo-600">Experiences</span>
+            </h2>
+            <p className="mt-3 text-slate-500">
+              Industry internship roles in student advising, counseling, and sales operations.
+            </p>
+          </div>
+
+          <div className="mx-auto max-w-4xl space-y-6">
+            {workExperienceList.map((exp) => (
+              <div
+                key={`${exp.role}-${exp.period}`}
+                className="rounded-3xl border border-slate-200/80 bg-white p-7 sm:p-8 shadow-sm transition hover:border-indigo-200 hover:shadow-lg hover:shadow-slate-200/50"
+              >
+                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+                      <Briefcase className="h-6 w-6" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-extrabold text-slate-900">
+                        {exp.role}
+                      </h3>
+                      <p className="text-sm font-bold text-indigo-600">
+                        {exp.company}{" "}
+                        <span className="font-medium text-slate-500">
+                          • {exp.location}
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <span className="self-start sm:self-center rounded-full border border-indigo-200 bg-indigo-50 px-4 py-1.5 text-xs font-bold text-indigo-700">
+                    {exp.period}
+                  </span>
+                </div>
+
+                <ul className="mt-6 space-y-2.5 text-sm text-slate-600">
+                  {exp.responsibilities.map((resp, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600" />
+                      <span>{resp}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. PROJECTS SECTION */}
+      <section id="projects" className="py-24 bg-white border-b border-slate-200/70">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-14 text-center max-w-2xl mx-auto">
             <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
@@ -232,18 +281,17 @@ export default function HomePage() {
               My Recent <span className="text-indigo-600">Projects</span>
             </h2>
             <p className="mt-3 text-slate-500">
-              Full-stack web applications built with Next.js, TypeScript,
-              Tailwind CSS, and modern authentication.
+              Full-stack and AI-powered web applications built with Next.js, TypeScript, Python FastAPI, and Tailwind CSS.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
             {projectsList.map((project) => (
               <div
                 key={project.id}
                 className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-lg shadow-slate-200/40 transition duration-300 hover:-translate-y-1.5 hover:border-indigo-300 hover:shadow-xl"
               >
-                <div className="relative h-56 w-full overflow-hidden bg-slate-100 border-b border-slate-100">
+                <div className="relative h-60 w-full overflow-hidden bg-slate-100 border-b border-slate-100">
                   <Image
                     src={project.image}
                     alt={project.title}
@@ -262,7 +310,7 @@ export default function HomePage() {
                     </p>
 
                     <div className="mt-5 flex flex-wrap gap-1.5">
-                      {project.techStack.slice(0, 4).map((tech) => (
+                      {project.techStack.slice(0, 5).map((tech) => (
                         <span
                           key={tech}
                           className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700"
@@ -291,24 +339,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. COMPETITIVE PROGRAMMING EXPERIENCES */}
-      <section id="cp" className="py-24 bg-white border-b border-slate-200/70">
+      {/* 5. COMPETITIVE PROGRAMMING EXPERIENCES */}
+      <section id="cp" className="py-24 bg-slate-50 border-b border-slate-200/70">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-14 text-center max-w-2xl mx-auto">
             <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
               Algorithmic Problem Solving
             </span>
             <h2 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
-              Competitive Programming{" "}
-              <span className="text-indigo-600">Experiences</span>
+              Competitive Programming <span className="text-indigo-600">Experiences</span>
             </h2>
             <p className="mt-3 text-slate-500">
-              Onsite contest standings, university honors, and online judge
-              milestones.
+              Onsite contest standings, university honors, and online judge milestones.
             </p>
           </div>
 
-          {/* Contest Standings Cards */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3 mb-10">
             {cpAchievements.contests.map((item, index) => (
               <div
@@ -316,7 +361,7 @@ export default function HomePage() {
                 className={`rounded-3xl border p-7 transition duration-300 hover:-translate-y-1 ${
                   item.featured
                     ? "border-indigo-300 bg-gradient-to-br from-indigo-50/90 via-white to-violet-50/60 shadow-lg shadow-indigo-100"
-                    : "border-slate-200/80 bg-slate-50/60 shadow-sm"
+                    : "border-slate-200/80 bg-white shadow-sm"
                 }`}
               >
                 <div className="flex items-center justify-between mb-4">
@@ -348,7 +393,6 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* Online Judge Profile Cards */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 max-w-4xl mx-auto">
             {cpAchievements.profiles.map((prof) => (
               <a
@@ -356,7 +400,7 @@ export default function HomePage() {
                 href={prof.link}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-center justify-between rounded-3xl border border-slate-200/80 bg-slate-50/60 p-6 transition hover:border-indigo-300 hover:bg-white hover:shadow-lg"
+                className="group flex items-center justify-between rounded-3xl border border-slate-200/80 bg-white p-6 transition hover:border-indigo-300 hover:shadow-lg"
               >
                 <div>
                   <div className="flex items-center gap-2">
@@ -379,11 +423,80 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. TECHNICAL SKILLS SECTION */}
-      <section
-        id="skills"
-        className="py-24 bg-slate-50 border-b border-slate-200/70"
-      >
+      {/* 6. DATA SCIENCE AND AI COMPETITIONS SECTION */}
+      <section id="ai-ds" className="py-24 bg-white border-b border-slate-200/70">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-14 text-center max-w-2xl mx-auto">
+            <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
+              Machine Learning & Analytics
+            </span>
+            <h2 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+              Data Science & AI <span className="text-indigo-600">Competitions</span>
+            </h2>
+            <p className="mt-3 text-slate-500">
+              Podium finishes in predictive modeling, Kaggle machine learning challenges, and data analytics.
+            </p>
+          </div>
+
+          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-7 md:grid-cols-2">
+            {dsAiCompetitions.map((comp) => (
+              <div
+                key={comp.title}
+                className={`flex flex-col justify-between rounded-3xl border p-7 transition duration-300 hover:-translate-y-1 ${
+                  comp.featured
+                    ? "border-violet-300 bg-gradient-to-br from-violet-50/80 via-white to-indigo-50/70 shadow-lg shadow-violet-100"
+                    : "border-slate-200/80 bg-slate-50/60 shadow-sm hover:bg-white hover:shadow-md"
+                }`}
+              >
+                <div>
+                  <div className="mb-4 flex items-center justify-between gap-2">
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-sm font-extrabold ${
+                        comp.featured
+                          ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm"
+                          : "bg-indigo-100 text-indigo-700"
+                      }`}
+                    >
+                      <BrainCircuit className="h-4 w-4" />
+                      {comp.rank}
+                    </span>
+                    <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-600">
+                      {comp.date}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl font-extrabold text-slate-900 leading-snug">
+                    {comp.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs font-bold text-indigo-600">
+                    {comp.platform}
+                  </p>
+                  <p className="mt-3.5 text-sm text-slate-600 leading-relaxed">
+                    {comp.description}
+                  </p>
+                </div>
+
+                {comp.link && (
+                  <div className="mt-6 pt-4 border-t border-slate-200/70">
+                    <a
+                      href={comp.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 hover:text-violet-700"
+                    >
+                      View Kaggle Leaderboard
+                      <ExternalLink className="h-4 w-4" />
+                    </a>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. TECHNICAL SKILLS SECTION */}
+      <section id="skills" className="py-24 bg-slate-50 border-b border-slate-200/70">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-14 text-center max-w-2xl mx-auto">
             <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
@@ -393,8 +506,7 @@ export default function HomePage() {
               Technical <span className="text-indigo-600">Skills</span>
             </h2>
             <p className="mt-3 text-slate-500">
-              Categorized overview of my programming languages, frontend
-              frameworks, and backend tools.
+              Categorized overview of my programming languages, frontend frameworks, backend & AI tools.
             </p>
           </div>
 
@@ -444,11 +556,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. EDUCATIONAL QUALIFICATION */}
-      <section
-        id="education"
-        className="py-24 bg-white border-b border-slate-200/70"
-      >
+      {/* 8. EDUCATIONAL QUALIFICATION SECTION */}
+      <section id="education" className="py-24 bg-white border-b border-slate-200/70">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-14 text-center max-w-2xl mx-auto">
             <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
@@ -458,8 +567,7 @@ export default function HomePage() {
               Educational <span className="text-indigo-600">Qualification</span>
             </h2>
             <p className="mt-3 text-slate-500">
-              Academic background, university merit waivers, and academic
-              milestones.
+              Academic background, university merit waivers, and academic milestones.
             </p>
           </div>
 
@@ -508,72 +616,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. WORK EXPERIENCE */}
-      <section
-        id="experience"
-        className="py-24 bg-slate-50 border-b border-slate-200/70"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-14 text-center max-w-2xl mx-auto">
-            <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
-              Professional Internships
-            </span>
-            <h2 className="mt-2 text-3xl font-extrabold text-slate-900 sm:text-4xl">
-              Work <span className="text-indigo-600">Experience</span>
-            </h2>
-            <p className="mt-3 text-slate-500">
-              Industry internship roles in student advising, counseling, and
-              sales operations.
-            </p>
-          </div>
-
-          <div className="mx-auto max-w-4xl space-y-6">
-            {workExperienceList.map((exp) => (
-              <div
-                key={`${exp.role}-${exp.period}`}
-                className="rounded-3xl border border-slate-200/80 bg-white p-7 sm:p-8 shadow-sm transition hover:border-indigo-200 hover:shadow-lg hover:shadow-slate-200/50"
-              >
-                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
-                      <Briefcase className="h-6 w-6" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-extrabold text-slate-900">
-                        {exp.role}
-                      </h3>
-                      <p className="text-sm font-bold text-indigo-600">
-                        {exp.company}{" "}
-                        <span className="font-medium text-slate-500">
-                          • {exp.location}
-                        </span>
-                      </p>
-                    </div>
-                  </div>
-                  <span className="self-start sm:self-center rounded-full border border-indigo-200 bg-indigo-50 px-4 py-1.5 text-xs font-bold text-indigo-700">
-                    {exp.period}
-                  </span>
-                </div>
-
-                <ul className="mt-6 space-y-2.5 text-sm text-slate-600">
-                  {exp.responsibilities.map((resp, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600" />
-                      <span>{resp}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. LEADERSHIP & VOLUNTEERING EXPERIENCE */}
-      <section
-        id="leadership"
-        className="py-24 bg-white border-b border-slate-200/70"
-      >
+      {/* 9. LEADERSHIP & VOLUNTEERING EXPERIENCE SECTION */}
+      <section id="leadership" className="py-24 bg-slate-50 border-b border-slate-200/70">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-14 text-center max-w-2xl mx-auto">
             <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
@@ -583,8 +627,7 @@ export default function HomePage() {
               Leadership <span className="text-indigo-600">Experience</span>
             </h2>
             <p className="mt-3 text-slate-500">
-              Student governance, campus ambassador roles, and international
-              programming contest volunteering.
+              Student governance, campus ambassador roles, and international programming contest volunteering.
             </p>
           </div>
 
@@ -592,14 +635,14 @@ export default function HomePage() {
             {leadershipList.map((item, idx) => (
               <div
                 key={idx}
-                className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-slate-50/60 p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:bg-white hover:shadow-lg"
+                className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-lg"
               >
                 <div>
                   <div className="mb-4 flex items-center justify-between">
                     <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-100 text-violet-700">
                       <Users className="h-5 w-5" />
                     </span>
-                    <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-600">
+                    <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-bold text-slate-600">
                       {item.period}
                     </span>
                   </div>
@@ -626,8 +669,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. GET IN TOUCH (CONTACT SECTION) */}
-      <section id="contact" className="py-24 bg-slate-50">
+      {/* 10. GET IN TOUCH (CONTACT SECTION) */}
+      <section id="contact" className="py-24 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-14 text-center max-w-2xl mx-auto">
             <span className="text-xs font-bold uppercase tracking-widest text-indigo-600">
@@ -637,8 +680,7 @@ export default function HomePage() {
               Get In <span className="text-indigo-600">Touch</span>
             </h2>
             <p className="mt-3 text-slate-500">
-              Have a project idea, internship opportunity, or question? Reach
-              out directly!
+              Have a project idea, internship opportunity, or question? Reach out directly!
             </p>
           </div>
 
@@ -647,7 +689,7 @@ export default function HomePage() {
             <div className="lg:col-span-5 space-y-4">
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:border-indigo-300 hover:shadow-md"
+                className="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5 shadow-xs transition hover:border-indigo-300 hover:bg-white hover:shadow-md"
               >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
                   <Mail className="h-6 w-6" />
@@ -664,7 +706,7 @@ export default function HomePage() {
 
               <a
                 href={`tel:${personalInfo.phone.replace(/\s+/g, "")}`}
-                className="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:border-indigo-300 hover:shadow-md"
+                className="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5 shadow-xs transition hover:border-indigo-300 hover:bg-white hover:shadow-md"
               >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
                   <Phone className="h-6 w-6" />
@@ -683,7 +725,7 @@ export default function HomePage() {
                 href={`https://wa.me/${personalInfo.whatsapp}`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:border-emerald-300 hover:shadow-md"
+                className="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5 shadow-xs transition hover:border-emerald-300 hover:bg-white hover:shadow-md"
               >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
                   <MessageCircle className="h-6 w-6" />
@@ -698,7 +740,7 @@ export default function HomePage() {
                 </div>
               </a>
 
-              <div className="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+              <div className="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5 shadow-xs">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
                   <MapPin className="h-6 w-6" />
                 </div>
@@ -714,7 +756,7 @@ export default function HomePage() {
             </div>
 
             {/* Direct Message Form */}
-            <div className="lg:col-span-7 rounded-3xl border border-slate-200/80 bg-white p-7 sm:p-9 shadow-lg shadow-slate-200/40">
+            <div className="lg:col-span-7 rounded-3xl border border-slate-200/80 bg-slate-50/60 p-7 sm:p-9 shadow-sm">
               <h3 className="text-xl font-extrabold text-slate-900 mb-6">
                 Send a Quick Message
               </h3>
@@ -734,7 +776,7 @@ export default function HomePage() {
                       name="Name"
                       required
                       placeholder="John Doe"
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -746,7 +788,7 @@ export default function HomePage() {
                       name="Email"
                       required
                       placeholder="john@example.com"
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -760,7 +802,7 @@ export default function HomePage() {
                     rows={4}
                     required
                     placeholder="Write your message here..."
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:outline-none"
                   />
                 </div>
 
