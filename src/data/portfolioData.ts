@@ -24,7 +24,7 @@ export const personalInfo = {
   whatsapp: "8801623672660",
   address: "Mirpur-1, Dhaka-1216, Bangladesh",
   socials: {
-    github: "https://github.com/tsisabit",
+    github: "https://github.com/TSISabit",
     linkedin: "https://www.linkedin.com/in/tsisabit",
     facebook: "https://www.facebook.com/tariksaidulislamsabit",
     codeforces: "https://codeforces.com/profile/TSI_Sabit.",
@@ -32,17 +32,76 @@ export const personalInfo = {
   },
   about: {
     intro:
-      "Hello! I'm Tarik Saidul Islam Sabit, a Computer Science and Engineering undergraduate at Bangladesh University of Business and Technology (BUBT) and a passionate Full Stack Web Developer.",
+      "Hello! I'm Tarik Saidul Islam Sabit, a Computer Science and Engineering undergraduate at Bangladesh University of Business and Technology (BUBT) and a passionate Full Stack Web Developer & AI Enthusiast.",
     journey:
-      "My programming journey started with C and C++, diving deep into Data Structures, Algorithms, and Competitive Programming. Solving over 960+ algorithmic problems across Codeforces (Max 1150) and CodeChef (2★, Max 1580), and securing 4th place in the BUBT Intra University Programming Contest (Summer 2026) shaped my analytical mindset. Transitioning from problem-solving to software engineering, I fell in love with building scalable, full-stack web applications using Next.js, React, TypeScript, Node.js, Express, and MongoDB.",
+      "My programming journey started with C and C++, diving deep into Data Structures, Algorithms, and Competitive Programming. Solving over 960+ algorithmic problems across Codeforces (Max 1150) and CodeChef (2★, Max 1580), securing 4th place in the BUBT Intra University Programming Contest (Summer 2026), and achieving 2nd place in the BUBT Intra-University AI Talent Hunt (Senior Level) shaped my analytical and problem-solving mindset.",
     workStyle:
-      "I enjoy architecting clean, user-centric web platforms that solve real-world local problems—whether it's tracking daily kitchen market prices in Dhaka, organizing community volunteer drives, or building performance-driven fitness trackers.",
+      "I enjoy architecting clean, user-centric full-stack and AI-powered web platforms that solve real-world problems—ranging from intelligent clinical CBC report interpretation and daily kitchen market price monitoring to community volunteer drives and workout planners.",
     hobbies:
-      "Outside of coding and late-night contests, I actively engage in tech community leadership, organizing programming contests, mentoring juniors, and exploring advancements in Artificial Intelligence and Cyber Security.",
+      "Outside of coding, Kaggle competitions, and late-night contests, I actively engage in tech community leadership, organizing programming contests, mentoring juniors, and exploring advancements in Artificial Intelligence and Cyber Security.",
   },
 };
 
+export const workExperienceList = [
+  {
+    role: "Student Advisor Intern",
+    company: "Shohoj Coding",
+    location: "Dhaka, Bangladesh",
+    period: "02 Jan 2026 – 31 Mar 2026",
+    responsibilities: [
+      "Guided prospective students regarding courses, career pathways, and enrollment procedures.",
+      "Conducted follow-up calls and counseling sessions to help students make informed academic decisions.",
+      "Collaborated with internal teams to develop strategies improving student engagement and enrollment rates.",
+    ],
+  },
+  {
+    role: "Sales Intern",
+    company: "Shohoj Coding",
+    location: "Dhaka, Bangladesh",
+    period: "19 Mar 2025 – 30 Jul 2025",
+    responsibilities: [
+      "Contacted prospective learners to promote educational courses and maintained positive client relationships.",
+      "Tracked and recorded monthly sales performance, prepared periodic enrollment reports, and achieved monthly targets.",
+      "Developed strong communication, negotiation, and customer relationship management (CRM) skills.",
+    ],
+  },
+];
+
 export const projectsList: Project[] = [
+  {
+    id: "medisense-ai",
+    title: "MediSense AI",
+    tagline: "Intelligent Medical Report Analyzer & Clinical Decision-Support System",
+    image: "/medisense.png",
+    techStack: [
+      "Next.js 16",
+      "TypeScript",
+      "Tailwind CSS",
+      "Python FastAPI",
+      "Scikit-Learn",
+      "Google Gemini Vision API",
+    ],
+    shortDescription:
+      "A full-stack clinical report interpretation system designed to extract, parse, and analyze Complete Blood Count (CBC) biomarkers from PDF documents and scanned lab images.",
+    fullDescription:
+      "MediSense AI combines Optical Character Recognition (OCR), gender-calibrated clinical reference ranges, a Random Forest machine learning classifier, and Google Gemini Vision AI to translate complex medical lab numbers into clear, visual health insights across English and Bangla.",
+    features: [
+      "Multi-Format Report Ingestion supporting both digital laboratory PDFs (PyMuPDF) and smartphone-captured lab images (OpenCV + EasyOCR).",
+      "Gender-Calibrated Biomarker Extraction using structured Regex NLP pipelines for Hemoglobin, WBC, Platelet, and RBC counts.",
+      "Machine Learning Pattern Screening utilizing a Scikit-Learn Random Forest classifier to flag clinical patterns with confidence scores.",
+      "Interactive Visual Range Bars displaying each biomarker on a color-coded clinical scale relative to healthy thresholds.",
+    ],
+    liveLink: "https://medisenseai-kappa.vercel.app/",
+    githubClientLink: "https://github.com/TSISabit",
+    challenges: [
+      "Extracting noisy biomarker values accurately from skewed or low-light smartphone-captured lab report photos using OpenCV preprocessing and EasyOCR.",
+      "Integrating a Python FastAPI backend hosted on Render with a Next.js 16 frontend while handling cold-start latency and bilingual clinical output formatting.",
+    ],
+    futurePlans: [
+      "Expand biomarker support beyond CBC to include Lipid Profile, Liver Function Tests (LFT), and HbA1c diabetes panels.",
+      "Add longitudinal health trend graphs allowing patients to compare multiple historical lab reports over time.",
+    ],
+  },
   {
     id: "bazar-dor",
     title: "Bazar Dor (বাজার দর)",
@@ -67,7 +126,7 @@ export const projectsList: Project[] = [
       "Protected Product Details comparing prices across multiple physical bazaars via BetterAuth.",
     ],
     liveLink: "https://bazar-dor-jade.vercel.app/",
-    githubClientLink: "https://github.com/tsisabit/bazardor",
+    githubClientLink: "https://github.com/TSISabit/bazardor",
     challenges: [
       "Eliminating SSR/CSR hydration mismatches when formatting dynamic Bangla and English dates across server and client components.",
       "Configuring BetterAuth origin verification and protected dynamic routes (/product/[id]) seamlessly for Vercel production deployment.",
@@ -101,7 +160,7 @@ export const projectsList: Project[] = [
       "Client-Side Persistence via localStorage synchronization with 'Today's Plan' and 'Saved For Later' tabs.",
     ],
     liveLink: "https://fitlog-indol-pi.vercel.app/",
-    githubClientLink: "https://github.com/tsisabit/fitlog",
+    githubClientLink: "https://github.com/TSISabit/fitlog",
     challenges: [
       "Synchronizing client-side localStorage workout states with Next.js App Router server rendering without triggering hydration flickering.",
       "Designing an intuitive state architecture that enforces the 5-lift daily limit while dynamically recalculating total calories and workout duration.",
@@ -136,7 +195,7 @@ export const projectsList: Project[] = [
       "Persistent Dark & Light mode toggle synchronized with user system preferences.",
     ],
     liveLink: "https://good-gather-gilt.vercel.app/",
-    githubClientLink: "https://github.com/tsisabit/goodgather",
+    githubClientLink: "https://github.com/TSISabit/goodgather",
     challenges: [
       "Handling timezone-accurate date filtering across both MongoDB backend queries and Next.js client views so expired events hide automatically.",
       "Implementing secure JWT session management alongside Google OAuth while keeping protected dashboard routes responsive.",
@@ -178,7 +237,7 @@ export const cpAchievements = {
   profiles: [
     {
       platform: "Codeforces",
-      handle: "TSI Sabit",
+      handle: "TSI Sabit.",
       rating: "1150 Max Rating",
       solved: "600+ Problems Solved",
       link: "https://codeforces.com/profile/TSI_Sabit.",
@@ -193,15 +252,38 @@ export const cpAchievements = {
   ],
 };
 
+export const dsAiCompetitions = [
+  {
+    rank: "2nd Place",
+    title: "BUBT Intra-University AI Talent Hunt (Senior Level)",
+    date: "05 Dec 2026",
+    platform: "Kaggle • Handle: TSI_Sabit",
+    description:
+      "Secured 2nd position in the Senior Level competitive machine learning challenge by building and optimizing predictive modeling pipelines using LightGBM, CatBoost, and XGBoost ensembling.",
+    link: "https://www.kaggle.com/competitions/bubt-ai-talent-hunt-senior-level-2026/leaderboard",
+    featured: true,
+  },
+  {
+    rank: "4th Place",
+    title: "BUBT Intra-University Data Scape Room 1.0",
+    date: "28 Nov 2026",
+    platform: "Domain: Data Science & Analytics",
+    description:
+      "Achieved 4th position by solving multi-stage data wrangling, exploratory data analysis (EDA), and statistical problem-solving challenges under strict time constraints.",
+    link: "",
+    featured: false,
+  },
+];
+
 export const skillCategories = [
   {
     category: "Programming Languages",
     skills: [
       { name: "C++", level: "95%", tag: "CP & DSA" },
       { name: "C", level: "90%", tag: "Core" },
+      { name: "Python", level: "86%", tag: "AI / FastAPI" },
       { name: "TypeScript", level: "88%", tag: "Typed JS" },
       { name: "JavaScript (ES6+)", level: "92%", tag: "Web" },
-      { name: "Python", level: "82%", tag: "AI & Scripting" },
       { name: "Java", level: "78%", tag: "OOP" },
     ],
   },
@@ -212,17 +294,16 @@ export const skillCategories = [
       { name: "React.js", level: "90%", tag: "UI Library" },
       { name: "Tailwind CSS", level: "95%", tag: "Styling" },
       { name: "HTML5 & CSS3", level: "96%", tag: "Semantic Web" },
-      { name: "DaisyUI / Shadcn", level: "90%", tag: "Components" },
+      { name: "Git & GitHub", level: "92%", tag: "Version Control" },
     ],
   },
   {
-    category: "Backend, Database & Tools",
+    category: "Backend, AI & Databases",
     skills: [
       { name: "Node.js & Express.js", level: "86%", tag: "REST API" },
+      { name: "Python FastAPI & ML", level: "84%", tag: "AI Backend" },
       { name: "MongoDB", level: "88%", tag: "NoSQL" },
       { name: "MySQL / SQL", level: "82%", tag: "Relational DB" },
-      { name: "BetterAuth / JWT", level: "85%", tag: "Security" },
-      { name: "Git & GitHub", level: "92%", tag: "Version Control" },
       { name: "Vercel & Render", level: "90%", tag: "Deployment" },
     ],
   },
@@ -262,39 +343,14 @@ export const educationList = [
   },
 ];
 
-export const workExperienceList = [
-  {
-    role: "Student Advisor Intern",
-    company: "Shohoj Coding",
-    location: "Dhaka, Bangladesh",
-    period: "02 Jan 2026 – 31 Mar 2026",
-    responsibilities: [
-      "Guided prospective students regarding programming courses, career pathways, and enrollment procedures.",
-      "Conducted follow-up calls and counseling sessions to help students make informed academic decisions.",
-      "Collaborated with internal teams to develop strategies improving student engagement and enrollment rates.",
-    ],
-  },
-  {
-    role: "Sales Intern",
-    company: "Shohoj Coding",
-    location: "Dhaka, Bangladesh",
-    period: "19 Mar 2025 – 30 Jul 2026",
-    responsibilities: [
-      "Contacted prospective learners to promote educational courses and maintained positive client relationships.",
-      "Tracked and recorded monthly sales performance, prepared periodic enrollment reports, and achieved monthly targets.",
-      "Developed strong communication, negotiation, and customer relationship management (CRM) skills.",
-    ],
-  },
-];
-
 export const leadershipList = [
   {
     role: "Campus Ambassador",
     organization: "Nexus Coding Club",
     period: "Apr 2026 – May 2026",
     points: [
-      "Promoted technical workshops and coding initiatives across university networks and social media.",
-      "Organized multiple online competitive programming contests and participated in development seminars.",
+      "Promoted Nexus Coding Club in my university and also on social media.",
+      "Participated in various development seminars and organized several online Programming Contests.",
     ],
   },
   {
@@ -303,7 +359,7 @@ export const leadershipList = [
     period: "2025",
     points: [
       "Assisted in participant registration, check-in, and smooth event coordination at the regional contest.",
-      "Welcomed contestants, distributed participant kits/placards, and provided venue & schedule guidance.",
+      "Welcomed contestants, distributed participant materials/placards, and provided venue & schedule guidance.",
     ],
   },
   {
@@ -311,7 +367,7 @@ export const leadershipList = [
     organization: "Shohoj Coding",
     period: "Jan 2025 – Jun 2025",
     points: [
-      "Represented Shohoj Coding at BUBT, organized online programming contests, and mentored aspiring coders.",
+      "Promoted Shohoj Coding in my university and on social media, participated in development seminars, and organized online Programming Contests.",
     ],
   },
   {
@@ -320,7 +376,7 @@ export const leadershipList = [
     period: "Sep 2022 – Nov 2023",
     points: [
       "Led the student body as the Captain for the entire BCIC College, bridging communication between students and faculty.",
-      "Actively contributed to institutional development initiatives and student welfare activities.",
+      "Participated in several development works in the college.",
     ],
   },
   {
@@ -328,7 +384,7 @@ export const leadershipList = [
     organization: "Model Academy School",
     period: "Feb 2017 – Dec 2018",
     points: [
-      "Elected twice as Prime Minister of the Student Cabinet; coordinated with teachers to resolve student issues and organize school development activities.",
+      "Elected twice as Prime Minister of the Student Cabinet; assisted students with providing solutions via faculties and participated in school development works.",
     ],
   },
 ];
