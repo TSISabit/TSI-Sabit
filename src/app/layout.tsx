@@ -11,7 +11,8 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Tarik Saidul Islam Sabit | Full Stack Developer & Competitive Programmer",
+  title:
+    "Tarik Saidul Islam Sabit | Full Stack Developer & Competitive Programmer",
   description:
     "Portfolio of Tarik Saidul Islam Sabit — Full Stack Web Developer, CSE Undergrad at BUBT, and Competitive Programmer.",
 };
@@ -29,6 +30,7 @@ export default function RootLayout({
         <Navbar />
         <main className="min-h-screen">{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
